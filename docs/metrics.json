@@ -1,0 +1,175 @@
+{
+  "anchors": {
+    "adrs": [
+      "{} ADRs",
+      "{}, each naming the experiment"
+    ],
+    "attribution_top_agrees": [
+      "{} of 13",
+      "{}/13"
+    ],
+    "attribution_worst_error_pct": [
+      "{}%"
+    ],
+    "causes_total": [
+      "{} causes",
+      "{} declared causes"
+    ],
+    "coverage_branch_pct": [
+      "{}% branch"
+    ],
+    "coverage_line_pct": [
+      "{}% line"
+    ],
+    "expect_silence_scenarios": [
+      "{} expecting silence"
+    ],
+    "honest_auc": [
+      "training {}"
+    ],
+    "leak_offline_auc": [
+      "{} on its own features"
+    ],
+    "leak_overstatement_auc": [
+      "{} AUC"
+    ],
+    "leak_serving_auc": [
+      "{} on the same serving features"
+    ],
+    "leak_true_cost_auc": [
+      "{} AUC worse"
+    ],
+    "named_correctly": [
+      "{} of 16",
+      "{}/16",
+      "names all {}"
+    ],
+    "named_without_referee": [
+      "{} of 16",
+      "{} without the referee"
+    ],
+    "psi_ramp_before_the_fix": [
+      "{}"
+    ],
+    "referee_cost_multiple_rounded": [
+      "about {}x the serving path"
+    ],
+    "referee_sample_default": [
+      "default of {}",
+      "{} sampled requests",
+      "{} arbitrated against"
+    ],
+    "rounding_flip_rate_pct": [
+      "({}%)"
+    ],
+    "scenarios_total": [
+      "{} scenarios",
+      "{} injected scenarios",
+      "all {} scenarios"
+    ],
+    "sentinel_flips": [
+      "changes {}"
+    ],
+    "sides_named": [
+      "blamed side on {}",
+      "{} of them also name"
+    ],
+    "slot_swap_auc_gap": [
+      "{} AUC",
+      "+{}"
+    ],
+    "slot_swap_flip_rate_pct": [
+      "{}% of decisions"
+    ],
+    "slot_swap_flips": [
+      "{} decisions of 1,200"
+    ],
+    "smallest_sufficient_sample": [
+      "{} arbitrated row(s)",
+      "{} arbitrated rows"
+    ],
+    "tests_total": [
+      "{} tests"
+    ],
+    "threshold": [
+      "threshold: {}"
+    ],
+    "threshold_displayed": [
+      "threshold {}"
+    ],
+    "tolerance_false_positive_pct": [
+      "{}% of requests"
+    ],
+    "tolerance_workable_high": [
+      "1e-07 to {}"
+    ],
+    "tolerance_workable_low": [
+      "{} to 0.1"
+    ],
+    "unit_auc_gap": [
+      "{} AUC"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "docs/defense-guide.md",
+    "docs/adr/ADR-001-a-third-implementation.md",
+    "docs/adr/ADR-002-skew-is-not-drift.md",
+    "docs/adr/ADR-003-exact-attribution-is-affordable.md",
+    "docs/adr/ADR-004-tolerance-is-a-decision.md",
+    "docs/adr/ADR-005-severity-is-decisions-not-differences.md"
+  ],
+  "metrics": {
+    "adrs": 5,
+    "attribution_is_additive": true,
+    "attribution_scenarios_with_a_gap": 13,
+    "attribution_sign_flips": 1,
+    "attribution_top_agrees": 12,
+    "attribution_worst_error_pct": 142.7,
+    "causes_total": 14,
+    "coverage_branch_pct": 88.5,
+    "coverage_line_pct": 95.9,
+    "drift_correct": 16,
+    "expect_silence_scenarios": 3,
+    "features_declared": 9,
+    "honest_auc": 0.8112,
+    "leak_offline_auc": 0.8853,
+    "leak_overstatement_auc": 0.0874,
+    "leak_serving_auc": 0.7979,
+    "leak_true_cost_auc": 0.0133,
+    "leak_window_inflation_share_pct": 88.7,
+    "named_correctly": 16,
+    "named_with_referee": 16,
+    "named_without_referee": 13,
+    "psi_ramp_before_the_fix": 0.117,
+    "python_files": 42,
+    "python_lines": 7916,
+    "referee_cost_multiple_rounded": 20,
+    "referee_sample_default": 200,
+    "referee_seconds_per_200": 0.2079,
+    "referee_slower_than_serving_by": 20.7,
+    "requests_replayed": 1200,
+    "rounding_flip_rate_pct": 0.08,
+    "rounding_mismatch_rate_pct": 90.2,
+    "scenarios_total": 16,
+    "sentinel_flip_rate_pct": 8.8,
+    "sentinel_flips": 106,
+    "sentinel_mismatch_rate_pct": 9.2,
+    "serving_seconds_per_200": 0.0101,
+    "sides_named": 12,
+    "silent_where_expected": 3,
+    "slot_swap_auc_gap": 0.2296,
+    "slot_swap_flip_rate_pct": 8.8,
+    "slot_swap_flips": 105,
+    "smallest_sufficient_sample": 10,
+    "test_files": 9,
+    "tests_total": 219,
+    "threshold": 0.460767,
+    "threshold_displayed": 0.4608,
+    "tolerance_bug_always_caught": true,
+    "tolerance_false_positive_pct": 98,
+    "tolerance_workable_high": 0.1,
+    "tolerance_workable_low": 1e-07,
+    "unit_auc_gap": 0.2577
+  }
+}

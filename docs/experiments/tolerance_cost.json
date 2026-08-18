@@ -1,0 +1,209 @@
+{
+  "bug_caught_at_every_tolerance": true,
+  "false_positive_at_zero": 0.981667,
+  "narrowest_workable": 1e-07,
+  "results": [
+    {
+      "float32_serving": {
+        "findings": [
+          "precision_loss"
+        ],
+        "flips": 0,
+        "verdict": "noted",
+        "worst_mismatch_rate": 0.981667
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 0.0
+    },
+    {
+      "float32_serving": {
+        "findings": [
+          "precision_loss"
+        ],
+        "flips": 0,
+        "verdict": "noted",
+        "worst_mismatch_rate": 0.8075
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 1e-09
+    },
+    {
+      "float32_serving": {
+        "findings": [
+          "precision_loss"
+        ],
+        "flips": 0,
+        "verdict": "noted",
+        "worst_mismatch_rate": 0.224167
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 1e-08
+    },
+    {
+      "float32_serving": {
+        "findings": [],
+        "flips": 0,
+        "verdict": "parity",
+        "worst_mismatch_rate": 0.0
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 1e-07
+    },
+    {
+      "float32_serving": {
+        "findings": [],
+        "flips": 0,
+        "verdict": "parity",
+        "worst_mismatch_rate": 0.0
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "float32_serving": {
+        "findings": [],
+        "flips": 0,
+        "verdict": "parity",
+        "worst_mismatch_rate": 0.0
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 1e-05
+    },
+    {
+      "float32_serving": {
+        "findings": [],
+        "flips": 0,
+        "verdict": "parity",
+        "worst_mismatch_rate": 0.0
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 0.0001
+    },
+    {
+      "float32_serving": {
+        "findings": [],
+        "flips": 0,
+        "verdict": "parity",
+        "worst_mismatch_rate": 0.0
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 0.001
+    },
+    {
+      "float32_serving": {
+        "findings": [],
+        "flips": 0,
+        "verdict": "parity",
+        "worst_mismatch_rate": 0.0
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 0.01
+    },
+    {
+      "float32_serving": {
+        "findings": [],
+        "flips": 0,
+        "verdict": "parity",
+        "worst_mismatch_rate": 0.0
+      },
+      "sentinel_999": {
+        "findings": [
+          "sentinel_value"
+        ],
+        "flips": 106,
+        "verdict": "skew",
+        "worst_mismatch_rate": 0.0925
+      },
+      "tolerance": 0.1
+    }
+  ],
+  "swept_features": [
+    "country_risk",
+    "device_score"
+  ],
+  "tolerances": [
+    0.0,
+    1e-09,
+    1e-08,
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "widest_workable": 0.1,
+  "workable_range": [
+    1e-07,
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ]
+}

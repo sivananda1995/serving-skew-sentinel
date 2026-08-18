@@ -1,0 +1,41 @@
+{
+  "auc": {
+    "honest_model": {
+      "on_its_training_features": 0.8112,
+      "on_serving_features": 0.8112
+    },
+    "leaky_model": {
+      "on_its_training_features": 0.8853,
+      "on_serving_features": 0.7979
+    }
+  },
+  "honest_model_offline_to_serving_gap": 0.0,
+  "inflation": {
+    "amount_max_7d": {
+      "mean_honest": 17542.09,
+      "mean_leaky": 26252.38,
+      "mean_ratio": 1.4965,
+      "rows_inflated": 608,
+      "share_inflated": 0.5067
+    },
+    "amount_sum_7d": {
+      "mean_honest": 42490.85,
+      "mean_leaky": 87495.42,
+      "mean_ratio": 2.0592,
+      "rows_inflated": 1064,
+      "share_inflated": 0.8867
+    },
+    "txn_count_7d": {
+      "mean_honest": 5.53,
+      "mean_leaky": 10.66,
+      "mean_ratio": 1.9275,
+      "rows_inflated": 1064,
+      "share_inflated": 0.8867
+    }
+  },
+  "overstatement": 0.0874,
+  "rows": 1200,
+  "threshold_honest": 0.460767,
+  "threshold_leaky": 0.460767,
+  "true_cost_against_the_honest_model": 0.0133
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "badge": {
+      "background": "rgb(252, 232, 231)",
+      "colour": "rgb(157, 42, 40)",
+      "text": "skew",
+      "visible": true
+    },
+    "bytes": 293004,
+    "caption": "a unit error: one feature, a factor of 1000, and a quarter of the model's discrimination",
+    "framed": {
+      "from": "top of page",
+      "to": "Where the two paths disagree"
+    },
+    "from": "build/demo/unit.html",
+    "image": "docs/screenshots/report-unit-mismatch.png"
+  },
+  {
+    "badge": {
+      "background": "rgb(252, 232, 231)",
+      "colour": "rgb(157, 42, 40)",
+      "text": "skew",
+      "visible": true
+    },
+    "bytes": 642475,
+    "caption": "9% of requests differ and 106 decisions change, which is the reverse of the usual shape",
+    "framed": {
+      "from": "top of page",
+      "to": "end of page"
+    },
+    "from": "build/demo/sentinel.html",
+    "image": "docs/screenshots/report-sentinel-value.png"
+  },
+  {
+    "badge": {
+      "background": "rgb(252, 232, 231)",
+      "colour": "rgb(157, 42, 40)",
+      "text": "skew",
+      "visible": true
+    },
+    "bytes": 290414,
+    "caption": "the quadrant: the population moved and the two paths disagree, so parity is fixed first",
+    "framed": {
+      "from": "Skew or drift",
+      "to": "Every feature"
+    },
+    "from": "build/demo/both.html",
+    "image": "docs/screenshots/report-drift-and-skew.png"
+  }
+]

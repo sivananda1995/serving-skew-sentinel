@@ -1,0 +1,97 @@
+# The feature spec for the `fraud` model.
+#
+# This file is the reason the tool can be specific rather than vague. A parity check needs facts that
+# neither pipeline contains: which columns the model reads and in what order, what each feature means,
+# what unit it is in, how close two values have to be to count as the same, and what the score is
+# compared against. All of that is a claim about the model, so it lives next to the model and gets
+# reviewed like code.
+#
+# The `semantics` block is the part that does the most work. It is what `referee.py` implements, and
+# the referee is what lets the tool say *which side* is wrong when the two pipelines disagree. Without
+# it, a training set that saw the future and a serving window that is too short produce identical
+# evidence and the tool has to say so.
+
+name: fraud
+label: is_fraud
+entity_key: entity_id
+time_key: decision_ts
+
+# The operating point. A skew that never moves a score across this line is measurable and is not an
+# incident, and being able to say that is most of the value here.
+#
+# This number is declared rather than recalibrated at audit time, and that is deliberate. A threshold
+# refitted on the data being audited moves between runs, and then a change in the decision-flip count
+# could mean the pipeline broke or could mean the operating point shifted underneath it. The fit still
+# proposes one, from a 5% target alert rate, and reports it as `calibrated_threshold`. The value below
+# is that proposal, pasted here once and pinned; `tests/test_model.py` fails if the two grow apart,
+# which is how a fixture that quietly changed gets caught.
+threshold: 0.460767
+
+semantics:
+  # A window for a decision at T covers [T - 7 days, T). Strictly before T: the transaction being
+  # scored is not evidence about itself, and including it is a one-row time-travel leak.
+  window_days: 7
+  as_of: true
+  # Winsorise the amount before the model sees it. Both paths, or neither.
+  clip_amount_to: 25000
+  # What a missing device score becomes. Declared here so the two paths cannot pick different
+  # answers, which is the `default_value_mismatch` cause.
+  missing_device_score: 0.0
+  # What a country outside the risk table scores. Zero, deliberately: a default in the middle of the
+  # trained range would be a silent vote rather than a neutral one.
+  unknown_country_risk: 0.0
+  time_unit: seconds
+  no_history_seconds: 2592000
+
+features:
+  - name: txn_count_7d
+    unit: count
+    tolerance: 0.0
+    description: transactions by this entity in the seven days before the decision
+
+  - name: amount_sum_7d
+    unit: minor_units
+    tolerance: 0.0
+    description: total spend in the window, in pence
+
+  - name: amount_max_7d
+    unit: minor_units
+    tolerance: 0.0
+    description: largest single transaction in the window, in pence
+
+  - name: seconds_since_last_txn
+    unit: seconds
+    # One second. Two clocks in two systems will not agree more closely than this, and demanding that
+    # they do produces an alert every night.
+    tolerance: 1.0
+    description: time since the entity's previous transaction
+
+  - name: amount_minor
+    unit: minor_units
+    tolerance: 0.0
+    description: the amount being scored, after the declared clip
+
+  - name: country_risk
+    unit: score
+    # A float from a lookup table, crossing a service boundary. 1e-6 absorbs float32 in the serving
+    # runtime and nothing that means anything. Setting it to 0 turns a correct platform into a
+    # nightly alert, which is measured in experiments/tolerance_cost.json.
+    tolerance: 1.0e-6
+    description: trained risk score for the transaction's country
+
+  - name: account_age_days
+    unit: days
+    tolerance: 0.0
+    description: whole days between account opening and the decision
+
+  - name: device_score
+    unit: score
+    tolerance: 1.0e-6
+    fill_value: 0.0
+    description: score from the upstream device service, missing for roughly one account in nine
+
+  - name: merchant_category
+    kind: categorical
+    unit: label
+    vocabulary: [grocery, fuel, travel, electronics, gambling, charity]
+    description: the merchant category of the transaction being scored

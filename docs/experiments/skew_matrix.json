@@ -1,0 +1,454 @@
+{
+  "differ_a_little_but_change_a_lot": [
+    "clip_missing",
+    "sentinel_999"
+  ],
+  "differ_a_lot_but_change_nothing": [
+    "float32_zero_tolerance"
+  ],
+  "drift_correct": 16,
+  "expect_silence": 3,
+  "named_correctly": 16,
+  "referee_sample": 200,
+  "results": [
+    {
+      "attribution_top": null,
+      "auc_gap": 0.0,
+      "auc_serving_features": 0.8112,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "n/a",
+      "drift_correct": true,
+      "drift_quadrant": "agree",
+      "elapsed_ms": 414.0,
+      "expect_drift": false,
+      "expected": [],
+      "features_disagreeing": 0,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "found": [],
+      "scenario": "clean",
+      "severity": [
+        "none"
+      ],
+      "story": "Both implementations agree on every feature of every request. The tool must say nothing.",
+      "title": "no skew (control)",
+      "worst_mismatch_rate": 0.0
+    },
+    {
+      "attribution_top": "seconds_since_last_txn",
+      "auc_gap": 0.25770000000000004,
+      "auc_serving_features": 0.5535,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 404.2,
+      "expect_drift": false,
+      "expected": [
+        "unit_mismatch"
+      ],
+      "features_disagreeing": 1,
+      "flip_rate": 0.049167,
+      "flips": 59,
+      "found": [
+        "unit_mismatch"
+      ],
+      "scenario": "unit_seconds_ms",
+      "severity": [
+        "blocking"
+      ],
+      "story": "The serving path reports a time delta in milliseconds because the upstream API does. The most common skew in production and the one that looks like an outlier.",
+      "title": "seconds against milliseconds",
+      "worst_mismatch_rate": 1.0
+    },
+    {
+      "attribution_top": "amount_sum_7d",
+      "auc_gap": 0.03379999999999994,
+      "auc_serving_features": 0.8112,
+      "auc_training_features": 0.845,
+      "correct": true,
+      "deviating_side": "training",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 429.5,
+      "expect_drift": false,
+      "expected": [
+        "time_travel_leak"
+      ],
+      "features_disagreeing": 3,
+      "flip_rate": 0.0175,
+      "flips": 21,
+      "found": [
+        "time_travel_leak"
+      ],
+      "scenario": "time_travel_leak",
+      "severity": [
+        "blocking"
+      ],
+      "story": "The batch aggregation was written as a group-by over the whole event table, so a window for a decision at T includes events after T. Offline metrics improve and serving cannot reproduce them.",
+      "title": "the training set saw the future",
+      "worst_mismatch_rate": 0.886667
+    },
+    {
+      "attribution_top": "amount_sum_7d",
+      "auc_gap": 0.0013000000000000789,
+      "auc_serving_features": 0.8099,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 462.0,
+      "expect_drift": false,
+      "expected": [
+        "window_mismatch"
+      ],
+      "features_disagreeing": 3,
+      "flip_rate": 0.003333,
+      "flips": 4,
+      "found": [
+        "window_mismatch"
+      ],
+      "scenario": "short_window",
+      "severity": [
+        "blocking"
+      ],
+      "story": "Five days at serving where the spec says seven. Paired evidence looks exactly like the leak above; only the referee separates them.",
+      "title": "the serving window is shorter",
+      "worst_mismatch_rate": 0.675833
+    },
+    {
+      "attribution_top": "seconds_since_last_txn",
+      "auc_gap": 0.0,
+      "auc_serving_features": 0.8112,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 447.4,
+      "expect_drift": false,
+      "expected": [
+        "stale_features"
+      ],
+      "features_disagreeing": 4,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "found": [
+        "stale_features"
+      ],
+      "scenario": "stale_store",
+      "severity": [
+        "warning"
+      ],
+      "story": "A materialised feature table refreshed every quarter hour. Serving is right about most requests and wrong about the ones with a very recent event.",
+      "title": "the serving store is fifteen minutes behind",
+      "worst_mismatch_rate": 0.02
+    },
+    {
+      "attribution_top": "device_score",
+      "auc_gap": 0.0015000000000000568,
+      "auc_serving_features": 0.8097,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 441.7,
+      "expect_drift": false,
+      "expected": [
+        "default_value_mismatch"
+      ],
+      "features_disagreeing": 1,
+      "flip_rate": 0.0025,
+      "flips": 3,
+      "found": [
+        "default_value_mismatch"
+      ],
+      "scenario": "missing_passthrough",
+      "severity": [
+        "blocking"
+      ],
+      "story": "The batch job fills a missing device score with zero and the serving path passes the gap through, so the model server imputes it silently with something else.",
+      "title": "the fill value is applied on one side only",
+      "worst_mismatch_rate": 0.0925
+    },
+    {
+      "attribution_top": "device_score",
+      "auc_gap": 0.04949999999999999,
+      "auc_serving_features": 0.7617,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 411.3,
+      "expect_drift": false,
+      "expected": [
+        "sentinel_value"
+      ],
+      "features_disagreeing": 1,
+      "flip_rate": 0.088333,
+      "flips": 106,
+      "found": [
+        "sentinel_value"
+      ],
+      "scenario": "sentinel_999",
+      "severity": [
+        "blocking"
+      ],
+      "story": "Serving writes -999 where the score is unknown. The model reads it as a real and extreme observation, so the score moves hard in one direction.",
+      "title": "a sentinel instead of a missing value",
+      "worst_mismatch_rate": 0.0925
+    },
+    {
+      "attribution_top": "amount_minor",
+      "auc_gap": 0.006000000000000005,
+      "auc_serving_features": 0.8052,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 417.1,
+      "expect_drift": false,
+      "expected": [
+        "transform_missing"
+      ],
+      "features_disagreeing": 1,
+      "flip_rate": 0.034167,
+      "flips": 41,
+      "found": [
+        "transform_missing"
+      ],
+      "scenario": "clip_missing",
+      "severity": [
+        "blocking"
+      ],
+      "story": "The batch job caps the amount at 25,000 and serving does not, so the largest and most interesting transactions are the ones the model sees differently.",
+      "title": "the winsorisation is applied on one side only",
+      "worst_mismatch_rate": 0.080833
+    },
+    {
+      "attribution_top": "country_risk",
+      "auc_gap": 0.0024000000000000687,
+      "auc_serving_features": 0.8088,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 402.7,
+      "expect_drift": false,
+      "expected": [
+        "lookup_default_mismatch"
+      ],
+      "features_disagreeing": 1,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "found": [
+        "lookup_default_mismatch"
+      ],
+      "scenario": "unknown_country_default",
+      "severity": [
+        "warning"
+      ],
+      "story": "A country outside the risk table scores zero in training and the table's average at serving, because two people picked a sensible default independently.",
+      "title": "two defaults for one failed lookup",
+      "worst_mismatch_rate": 0.018333
+    },
+    {
+      "attribution_top": "device_score",
+      "auc_gap": 9.999999999998899e-05,
+      "auc_serving_features": 0.8111,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 417.7,
+      "expect_drift": false,
+      "expected": [
+        "rounding_at_boundary"
+      ],
+      "features_disagreeing": 1,
+      "flip_rate": 0.000833,
+      "flips": 1,
+      "found": [
+        "rounding_at_boundary"
+      ],
+      "scenario": "json_rounding",
+      "severity": [
+        "warning"
+      ],
+      "story": "The feature crosses a JSON API that emits two decimal places. Differs on almost every request and changes no decision.",
+      "title": "rounded crossing a serialisation boundary",
+      "worst_mismatch_rate": 0.9025
+    },
+    {
+      "attribution_top": "country_risk",
+      "auc_gap": 0.22960000000000003,
+      "auc_serving_features": 0.5816,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 423.9,
+      "expect_drift": false,
+      "expected": [
+        "feature_slot_swap"
+      ],
+      "features_disagreeing": 2,
+      "flip_rate": 0.0875,
+      "flips": 105,
+      "found": [
+        "feature_slot_swap"
+      ],
+      "scenario": "slot_swap",
+      "severity": [
+        "blocking"
+      ],
+      "story": "Serving assembles the vector positionally and a retrain reordered it. Every value is valid, every feature is present, and the model reads one feature where it expects another. The most destructive skew here and the hardest to see in a dashboard.",
+      "title": "two feature slots filled in the wrong order",
+      "worst_mismatch_rate": 0.998333
+    },
+    {
+      "attribution_top": null,
+      "auc_gap": 0.0,
+      "auc_serving_features": 0.8112,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "n/a",
+      "drift_correct": true,
+      "drift_quadrant": "agree",
+      "elapsed_ms": 408.6,
+      "expect_drift": false,
+      "expected": [],
+      "features_disagreeing": 0,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "found": [],
+      "scenario": "float32_serving",
+      "severity": [
+        "none"
+      ],
+      "story": "A real difference of about 3e-8 in a score, absorbed by the feature's declared tolerance. The correct output is silence.",
+      "title": "float32 in the serving runtime",
+      "worst_mismatch_rate": 0.0
+    },
+    {
+      "attribution_top": "country_risk",
+      "auc_gap": 0.0,
+      "auc_serving_features": 0.8112,
+      "auc_training_features": 0.8112,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "skew_only",
+      "elapsed_ms": 410.1,
+      "expect_drift": false,
+      "expected": [
+        "precision_loss"
+      ],
+      "features_disagreeing": 2,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "found": [
+        "precision_loss"
+      ],
+      "scenario": "float32_zero_tolerance",
+      "severity": [
+        "expected"
+      ],
+      "story": "One injection, two specs. With the tolerance set to zero the same correct platform reports on almost every request. Which reading is right is a question about what was promised, not about the data.",
+      "title": "the same float32, judged with no tolerance",
+      "worst_mismatch_rate": 0.981667
+    },
+    {
+      "attribution_top": null,
+      "auc_gap": 0.0,
+      "auc_serving_features": 0.8095,
+      "auc_training_features": 0.8095,
+      "correct": true,
+      "deviating_side": "n/a",
+      "drift_correct": true,
+      "drift_quadrant": "agree",
+      "elapsed_ms": 401.0,
+      "expect_drift": false,
+      "expected": [
+        "unseen_category"
+      ],
+      "features_disagreeing": 0,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "found": [
+        "unseen_category"
+      ],
+      "scenario": "new_merchant_category",
+      "severity": [
+        "warning"
+      ],
+      "story": "The last tenth of the stream carries a merchant category that was not in training. Both paths agree about it exactly, so a parity check is silent, and the model still has no coefficient for it.",
+      "title": "a category the vocabulary has never seen",
+      "worst_mismatch_rate": 0.0
+    },
+    {
+      "attribution_top": null,
+      "auc_gap": 0.0,
+      "auc_serving_features": 0.7924,
+      "auc_training_features": 0.7924,
+      "correct": true,
+      "deviating_side": "n/a",
+      "drift_correct": true,
+      "drift_quadrant": "drift_only",
+      "elapsed_ms": 410.8,
+      "expect_drift": true,
+      "expected": [],
+      "features_disagreeing": 0,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "found": [],
+      "scenario": "population_drift",
+      "severity": [
+        "none"
+      ],
+      "story": "Later requests carry much larger amounts. Neither implementation changed, so parity is exact. A tool that calls this skew sends somebody to debug a working pipeline.",
+      "title": "the world moved and both paths agree",
+      "worst_mismatch_rate": 0.0
+    },
+    {
+      "attribution_top": "seconds_since_last_txn",
+      "auc_gap": 0.2398,
+      "auc_serving_features": 0.5526,
+      "auc_training_features": 0.7924,
+      "correct": true,
+      "deviating_side": "serving",
+      "drift_correct": true,
+      "drift_quadrant": "both",
+      "elapsed_ms": 406.0,
+      "expect_drift": true,
+      "expected": [
+        "unit_mismatch"
+      ],
+      "features_disagreeing": 1,
+      "flip_rate": 0.078333,
+      "flips": 94,
+      "found": [
+        "unit_mismatch"
+      ],
+      "scenario": "drift_and_skew",
+      "severity": [
+        "blocking"
+      ],
+      "story": "Both at once, which is the uncomfortable case: the parity defect has to be fixed first, because retraining on a skewed training set makes the skew permanent.",
+      "title": "the world moved and the paths disagree",
+      "worst_mismatch_rate": 1.0
+    }
+  ],
+  "scenarios": 16,
+  "sides_named": 12,
+  "silent_where_expected": 3
+}

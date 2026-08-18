@@ -1,0 +1,456 @@
+{
+  "confusable_pair": [
+    "time_travel_leak",
+    "short_window"
+  ],
+  "cost_per_200_requests_seconds": {
+    "batch_path": 0.0188,
+    "referee": 0.2079,
+    "serving_path": 0.0101
+  },
+  "cost_spread_seconds": {
+    "batch_path": 0.0018,
+    "referee": 0.02,
+    "serving_path": 0.0039
+  },
+  "modes": [
+    {
+      "expected": [],
+      "scenario": "clean",
+      "with_referee": {
+        "correct": true,
+        "found": [],
+        "sides_named": []
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "unit_mismatch"
+      ],
+      "scenario": "unit_seconds_ms",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "unit_mismatch"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "unit_mismatch"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "time_travel_leak"
+      ],
+      "scenario": "time_travel_leak",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "time_travel_leak"
+        ],
+        "sides_named": [
+          "training"
+        ]
+      },
+      "without_referee": {
+        "correct": false,
+        "found": [
+          "unexplained_skew"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "window_mismatch"
+      ],
+      "scenario": "short_window",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "window_mismatch"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": false,
+        "found": [
+          "unexplained_skew"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "stale_features"
+      ],
+      "scenario": "stale_store",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "stale_features"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": false,
+        "found": [
+          "unexplained_skew"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "default_value_mismatch"
+      ],
+      "scenario": "missing_passthrough",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "default_value_mismatch"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "default_value_mismatch"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "sentinel_value"
+      ],
+      "scenario": "sentinel_999",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "sentinel_value"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "sentinel_value"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "transform_missing"
+      ],
+      "scenario": "clip_missing",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "transform_missing"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "transform_missing"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "lookup_default_mismatch"
+      ],
+      "scenario": "unknown_country_default",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "lookup_default_mismatch"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "lookup_default_mismatch"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "rounding_at_boundary"
+      ],
+      "scenario": "json_rounding",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "rounding_at_boundary"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "rounding_at_boundary"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "feature_slot_swap"
+      ],
+      "scenario": "slot_swap",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "feature_slot_swap"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "feature_slot_swap"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [],
+      "scenario": "float32_serving",
+      "with_referee": {
+        "correct": true,
+        "found": [],
+        "sides_named": []
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "precision_loss"
+      ],
+      "scenario": "float32_zero_tolerance",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "precision_loss"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "precision_loss"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "unseen_category"
+      ],
+      "scenario": "new_merchant_category",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "unseen_category"
+        ],
+        "sides_named": []
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "unseen_category"
+        ],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [],
+      "scenario": "population_drift",
+      "with_referee": {
+        "correct": true,
+        "found": [],
+        "sides_named": []
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [],
+        "sides_named": []
+      }
+    },
+    {
+      "expected": [
+        "unit_mismatch"
+      ],
+      "scenario": "drift_and_skew",
+      "with_referee": {
+        "correct": true,
+        "found": [
+          "unit_mismatch"
+        ],
+        "sides_named": [
+          "serving"
+        ]
+      },
+      "without_referee": {
+        "correct": true,
+        "found": [
+          "unit_mismatch"
+        ],
+        "sides_named": []
+      }
+    }
+  ],
+  "named_with_referee": 16,
+  "named_without_referee": 13,
+  "referee_slower_than_serving_by": 20.7,
+  "sample_sweep": [
+    {
+      "both_correct": true,
+      "sample": 10,
+      "short_window": {
+        "correct": true,
+        "found": [
+          "window_mismatch"
+        ]
+      },
+      "time_travel_leak": {
+        "correct": true,
+        "found": [
+          "time_travel_leak"
+        ]
+      }
+    },
+    {
+      "both_correct": true,
+      "sample": 25,
+      "short_window": {
+        "correct": true,
+        "found": [
+          "window_mismatch"
+        ]
+      },
+      "time_travel_leak": {
+        "correct": true,
+        "found": [
+          "time_travel_leak"
+        ]
+      }
+    },
+    {
+      "both_correct": true,
+      "sample": 50,
+      "short_window": {
+        "correct": true,
+        "found": [
+          "window_mismatch"
+        ]
+      },
+      "time_travel_leak": {
+        "correct": true,
+        "found": [
+          "time_travel_leak"
+        ]
+      }
+    },
+    {
+      "both_correct": true,
+      "sample": 100,
+      "short_window": {
+        "correct": true,
+        "found": [
+          "window_mismatch"
+        ]
+      },
+      "time_travel_leak": {
+        "correct": true,
+        "found": [
+          "time_travel_leak"
+        ]
+      }
+    },
+    {
+      "both_correct": true,
+      "sample": 200,
+      "short_window": {
+        "correct": true,
+        "found": [
+          "window_mismatch"
+        ]
+      },
+      "time_travel_leak": {
+        "correct": true,
+        "found": [
+          "time_travel_leak"
+        ]
+      }
+    },
+    {
+      "both_correct": true,
+      "sample": 400,
+      "short_window": {
+        "correct": true,
+        "found": [
+          "window_mismatch"
+        ]
+      },
+      "time_travel_leak": {
+        "correct": true,
+        "found": [
+          "time_travel_leak"
+        ]
+      }
+    }
+  ],
+  "samples": [
+    10,
+    25,
+    50,
+    100,
+    200,
+    400
+  ],
+  "scenarios": 16,
+  "smallest_sufficient_sample": 10,
+  "timing_repeats": 5
+}
