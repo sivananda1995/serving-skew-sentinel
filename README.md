@@ -390,4 +390,4 @@ tools/                metrics, number checking, demo, screenshots, video
 docs/adr/             5 decision records
 ```
 
-MIT licensed. Built as a portfolio project: the pipelines are synthetic, the reasoning is not.
+MIT licensed. 
